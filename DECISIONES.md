@@ -17,10 +17,10 @@
 
 ## Datos
 
-- **Nombre:**
-- **Cédula:**
-- **NN (dos últimos dígitos):**
-- **Categoría asignada (según el último dígito):**
+- **Nombre:** Francis Perez 
+- **Cédula:** 1728925338
+- **NN (dos últimos dígitos):** 38
+- **Categoría asignada (según el último dígito):** Quinua
 
 ---
 
@@ -28,25 +28,37 @@
 
 **1.1** ¿Qué archivo activa el perfil `prod` y qué línea exacta lo hace?
 
->
+>El archivo encargado de activar el perfil es: src/main/resources/application.properties.
+> 
+>La línea que activa el perfil prod es: spring.profiles.active=prod.
 
 **1.2** Pega la línea del log de arranque donde se ve tu puerto y el perfil activo.
 
 ```
+Salida real obtenida al ejecutar: .\mvnw.cmd spring-boot:run
 
+Perfil activo:
+The following 1 profile is active: "prod"
+
+Puerto de ejecución:
+Netty started on port 8138 (http)
 ```
 
 **1.3** ¿Qué habría pasado si dejabas `ddl-auto=create-drop` en lugar de `update`?
 Responde pensando en tus datos sembrados.
 
->
+>Si se hubiera utilizado ddl-auto=create-drop, Hibernate habría eliminado las tablas al detener la aplicación y las habría creado nuevamente al iniciar.
+>Esto provocaría la pérdida de los datos sembrados en PostgreSQL, debido a que la estructura de la base de datos se recrearía desde cero en cada ejecución.
+>Con ddl-auto=update, Hibernate conserva la información existente y solamente actualiza la estructura cuando detecta cambios en las entidades.
 
 **1.4** ¿Levantaste PostgreSQL con `compose.yaml` (Opción A) o con una instalación local
 (Opción B)? ¿Qué ventaja tiene la que elegiste?
 
->
-
----
+>Utilicé la Opción B, es decir, PostgreSQL instalado localmente. 
+> La conexión fue configurada mediante el archivo application-prod.properties, utilizando la URL: spring.datasource.url=jdbc:postgresql://localhost:5432/agrosmart_db 
+> La principal ventaja de esta opción fue poder trabajar directamente con una instancia local de PostgreSQL sin depender de Docker. Durante el arranque de la aplicación comprobé que la conexión se realizó correctamente, ya que el log mostró: 
+> Database JDBC URL [jdbc:postgresql://localhost:5432/agrosmart_db]
+> Además, Hibernate creó correctamente la conexión mediante HikariCP y la aplicación inició sin errores utilizando el perfil prod en el puerto 8138.
 
 ## Fase 2 — Persistencia con JPA/Hibernate
 
