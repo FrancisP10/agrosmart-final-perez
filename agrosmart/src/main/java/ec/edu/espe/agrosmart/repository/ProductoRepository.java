@@ -1,4 +1,8 @@
 package ec.edu.espe.agrosmart.repository;
 
-public class ProductoRepository {
+import ec.edu.espe.agrosmart.entity.ProductoEntity;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface ProductoRepository extends JpaRepository<ProductoEntity, Long> {
+
 }
