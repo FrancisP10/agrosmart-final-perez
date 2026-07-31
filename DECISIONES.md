@@ -290,18 +290,54 @@ Si el proveedor fallara por timeout, cuota agotada o problemas de conexión, el 
 **6.1** Pega la salida real de tus cuatro `curl`.
 
 ```
+curl.exe http://localhost:8138/api/productos
 
+StatusCode : 200
+Content-Type : application/json
+
+[
+ {"id":1,"nombre":"QUINUA BLANCA ANDINA","categoria":"Quinua",
+ "precioUsd":4.50,"correosNotificacion":["ventas@agrosmart.com"]},
+ {"id":2,...},
+ {"id":3,...}
+]
+
+
+curl.exe http://localhost:8138/api/productos/1
+
+HTTP/1.1 200 OK
+
+{
+"id":1,
+"nombre":"Quinua Blanca Andina",
+"categoria":"Quinua",
+"precioUsd":4.50,
+"correosNotificacion":["ventas@agrosmart.com"]
+}
+
+
+curl.exe -i http://localhost:8138/api/productos/9999
+
+HTTP/1.1 404 Not Found
+
+
+curl.exe "http://localhost:8138/api/agrosmart/publicidad?producto=Cacao%20fino%20de%20aroma&audiencia=exportadores%20europeos"
+
+"Descubre el cacao fino de aroma: calidad premium para deleitar los paladares europeos. ¡Exporta sabor!"
 ```
 
 **6.2** ¿Cómo lograste que el id inexistente responda **404** y no 500?
 
->
+>Cuando arreglemos el GlobalExceptionHandler, puedes escribir:
+>Se implementó un manejo global de excepciones mediante @RestControllerAdvice. 
+>Cuando el servicio buscarPorId no encuentra el producto, utiliza switchIfEmpty para lanzar ProductoNoEncontradoException. 
+>El manejador captura esta excepción y la transforma en una respuesta HTTP 404 NOT FOUND, evitando que WebFlux la interprete como un error interno 500.
 
 **6.3** ¿Qué pasaría si tu controlador devolviera `List<Producto>` en lugar de
 `Flux<Producto>`? ¿Seguiría compilando? ¿Seguiría siendo no bloqueante?
 
->
-
+>Sí, podría compilar si el método recibiera una lista y la retornara, porque Java permite devolver colecciones normales desde un controlador. 
+>Sin embargo, dejaría de ser un flujo reactivo. Para obtener la lista completa sería necesario materializar todos los elementos en memoria antes de responder, bloqueando el procesamiento y perdiendo las ventajas de WebFlux como el backpressure y la ejecución no bloqueante.
 ---
 
 ## Fase 7 — Pruebas unitarias
