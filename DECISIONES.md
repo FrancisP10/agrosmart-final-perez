@@ -345,28 +345,54 @@ curl.exe "http://localhost:8138/api/agrosmart/publicidad?producto=Cacao%20fino%2
 **7.1** Pega la salida real de tus pruebas (`./mvnw test` o `./gradlew test`).
 
 ```
+[INFO] Running ec.edu.espe.agrosmart.ProductoFiltersTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
 
+[INFO] Running ec.edu.espe.agrosmart.ProductoServiceTest
+Producto procesado: 1 - CACAO FINO DE AROMA
+Producto procesado: 2 - CACAO FINO DE AROMA
+Producto procesado: 3 - CACAO FINO DE AROMA
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+
+[INFO] Running ec.edu.espe.agrosmart.ProductoTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+
+[INFO] Running ec.edu.espe.agrosmart.PublicidadServiceTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+
+[INFO] Results:
+
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+
+[INFO] BUILD SUCCESS
 ```
 
 **7.2** ¿Cuántos productos espera tu `expectNextCount(...)` y por qué ese número
 concreto? Relaciónalo con tu semilla.
 
->
+>Mi prueba utiliza expectNextCount(3) porque el flujo reactivo debe emitir únicamente los productos que cumplen las reglas de comercialización definidas en el servicio. 
+>En la prueba se configuró un repositorio simulado (ProductoRepository) con una lista de tres productos válidos mediante la semilla de datos de prueba. Por esta razón, al aplicar los filtros funcionales, los tres productos pasan la validación y el Flux<Producto> debe emitir exactamente tres elementos antes de completar.
 
 **7.3** ¿Por qué mockeaste `ProductoRepository` en lugar de dejar que la prueba consulte
 PostgreSQL?
 
->
+>Se utilizó un mock de ProductoRepository porque una prueba unitaria debe validar únicamente la lógica del servicio y no depender de componentes externos como una base de datos. 
+>Al usar Mockito se controla la información que recibe el servicio, logrando pruebas más rápidas, determinísticas y aisladas. Además, se evita que un problema de conexión, configuración de PostgreSQL o datos reales afecte el resultado de la prueba.
 
 **7.4** ¿Qué demuestra `assertNotSame` que `assertEquals` **no** demuestra en tu prueba
 de copia defensiva?
 
+>assertEquals verifica que dos objetos tengan el mismo contenido o valor, pero no comprueba que sean instancias diferentes en memoria.
+assertNotSame demuestra que la lista retornada por getCorreosNotificacion() no es la misma referencia que la lista original recibida en el constructor.
 >
+>Esto permite comprobar que el modelo aplica una copia defensiva, evitando que modificaciones externas sobre la lista original puedan alterar el estado interno del objeto Producto.
 
 **7.5** ¿Por qué una prueba de un `Flux` que no llama a `verifyComplete()` (o a
 `verify()`) no está probando nada?
 
->
+>Porque los flujos reactivos son perezosos (lazy), es decir, no se ejecutan hasta que existe un suscriptor. 
+>StepVerifier inicia la suscripción y los métodos verifyComplete() o verify() ejecutan realmente el flujo, comprobando las emisiones esperadas, errores y finalización. 
+>Si no se llama a ninguno de estos métodos, únicamente se estaría creando una definición de prueba, pero nunca se ejecutaría el Flux, por lo tanto no se valida ningún comportamiento.
 
 ---
 
