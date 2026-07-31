@@ -30,4 +30,12 @@ public class ProductoFilters {
                             producto.getPrecioUsd(),
                             producto.getCorreosNotificacion()
                     );
+    public static final Producto PRODUCTO_GENERICO =
+            new Producto(
+                    0L,
+                    "PRODUCTO GENERICO",
+                    "QUINUA",
+                    java.math.BigDecimal.ZERO,
+                    java.util.List.of()
+            );
 }

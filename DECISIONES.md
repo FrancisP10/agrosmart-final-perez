@@ -200,30 +200,87 @@ qué no son intercambiables en esos dos lugares?
 
 **5.1** Pega tu interfaz `AgroSmartAIService` completa.
 
-```java
+>Mi interfaz `AgroSmartAIService` quedó implementada en: `src/main/java/ec/edu/espe/agrosmart/service/AgroSmartAIService.java`
 
+```java
+package ec.edu.espe.agrosmart.service;
+
+import dev.langchain4j.service.spring.AiService;
+import dev.langchain4j.service.UserMessage;
+import dev.langchain4j.service.V;
+
+@AiService
+public interface AgroSmartAIService {
+
+    @UserMessage("""
+            Redacta una frase publicitaria de máximo 100 caracteres para vender \
+            {{producto}} dirigido a {{audiencia}}.""")
+    String generarPublicidad(@V("producto") String producto,
+                             @V("audiencia") String audiencia);
+}
 ```
 
 **5.2** ¿Qué hace `@V("producto")` y qué pasaría si lo quitaras dejando solo el
 parámetro?
 
+>La anotación @V("producto") permite asociar el parámetro Java con la variable {{producto}} utilizada dentro del prompt definido en @UserMessage.
 >
+>En mi código, cuando llamo: aiService.generarPublicidad("Quinua Blanca Andina", "clientes saludables");
+LangChain4j reemplaza: {{producto}} → Quinua Blanca Andina {{audiencia}} → clientes saludables 
+>
+>Si elimino @V("producto") y dejo solamente: String producto. LangChain4j no sabría qué variable del prompt debe reemplazar y la plantilla no podría resolverse correctamente.
 
 **5.3** ¿En qué archivo y con qué líneas configuraste el modelo? ¿Por qué **no** hizo
 falta declarar un `@Bean`?
 
+>La configuración del modelo fue realizada en: src/main/resources/application-prod.properties 
 >
+>Con las propiedades: 
+> 
+>langchain4j.open-ai.chat-model.api-key=demo
+langchain4j.open-ai.chat-model.model-name=gpt-4o-mini
+langchain4j.open-ai.chat-model.timeout=30s 
+langchain4j.open-ai.chat-model.log-requests=true
+langchain4j.open-ai.chat-model.log-responses=true
+logging.level.dev.langchain4j=DEBUG
+>
+>No fue necesario declarar un @Bean porque el starter de LangChain4j utilizado por Spring Boot realiza la autoconfiguración del modelo leyendo directamente estas propiedades. 
+>Durante el arranque se comprobó en consola que Spring detectó la interfaz:
+Identified candidate component class:
+AgroSmartAIService.class
 
 **5.4** ¿Por qué la llamada a la IA también necesita `boundedElastic`, si no es una
 consulta a base de datos?
 
+>La llamada a la IA necesita boundedElastic porque la comunicación con el proveedor externo se realiza mediante una llamada HTTP bloqueante.
 >
+>`En mi clase:` src/main/java/ec/edu/espe/agrosmart/service/ProductoService.java
+> 
+>`El método:` public Mono<String> generarPublicidad(String producto, String audiencia) 
+>
+>`envuelve la llamada:` aiService.generarPublicidad(producto, audiencia)
+>
+>`dentro de:`
+>Mono.fromCallable(...)
+>.subscribeOn(Schedulers.boundedElastic())
+>
+>Esto evita bloquear el hilo principal de WebFlux/Netty mientras espera la respuesta del servicio externo.
 
 **5.5** Si tu proveedor devolvió un error durante el examen, pega el mensaje real y la
 respuesta que produjo tu `onErrorResume`.
 
 ```
+Durante las pruebas no se presentó un error del proveedor de IA. Sin embargo, el manejo está implementado mediante:
 
+.onErrorResume(e ->
+        Mono.just(
+                "Publicidad no disponible en este momento ("
+                + e.getClass().getSimpleName()
+                + ")"
+        )
+)
+
+Si el proveedor fallara por timeout, cuota agotada o problemas de conexión, el flujo no terminaría con error HTTP, sino que devolvería un mensaje controlado indicando la indisponibilidad temporal del servicio.
 ```
 
 ---
