@@ -401,20 +401,36 @@ assertNotSame demuestra que la lista retornada por getCorreosNotificacion() no e
 **8.1** Pega tu `git log --oneline --graph --all`.
 
 ```
-
+PS D:\DOCUMENTOS_FRANCIS\ESPE\SEMESTRES ANTERIORES - INGLES\SEPTIMO SEMESTRE\agrosmart-final-perez\agrosmart> git log --oneline --graph --all
+* 1ba4158 (HEAD -> feature/documentacion, origin/feature/pruebas, feature/pruebas) docs: completa respuestas de la fase 7
+* 66ee44a test: agrega pruebas del modelo, logica funcional, flujo reactivo e ia
+* e7f0938 (origin/feature/api-reactiva, feature/api-reactiva) feat: expone endpoints reactivos y de publicidad
+* a717396 (origin/feature/ia-langchain4j, feature/ia-langchain4j) feat: integra langchain4j para publicidad de productos
+* 0767d01 (origin/feature/servicio-reactivo, feature/servicio-reactivo) feat: implementa servicio reactivo con boundedElastic y operadores
+* 27d4cd4 (origin/feature/modelo-inmutable, feature/modelo-inmutable) feat: agrega modelo inmutable de producto y logica funcional
+* a39a7fc (origin/feature/persistencia-jpa, feature/persistencia-jpa) feat: agrega entidad jpa de productos y siembra de datos
+* 4751a8c (origin/feature/config-perfiles, feature/config-perfiles) chore: configura perfil prod con postgresql y puerto propio
+* 723c636 (origin/main, origin/HEAD, main) Primer commit: identidad del examen
+* b2f0ce1 Initial commit
+PS D:\DOCUMENTOS_FRANCIS\ESPE\SEMESTRES ANTERIORES - INGLES\SEPTIMO SEMESTRE\agrosmart-final-perez\agrosmart>
 ```
 
 **8.2** ¿Qué fase te tomó más tiempo del previsto y por qué?
 
->
+>La fase que me tomó más tiempo fue la Fase 1 (Configuración de perfiles y base de datos), porque tuve que solucionar un inconveniente con PostgreSQL. 
+>Fue necesario detener el servicio de PostgreSQL desde la herramienta Servicios de Windows para poder liberar el puerto y permitir que la aplicación se conectara correctamente a la base de datos. 
+>Una vez resuelto ese problema, pude continuar con el desarrollo del resto de las fases.
 
 **8.3** Si tuvieras 30 minutos más, ¿qué mejorarías **primero** de tu entrega y por qué
 esa y no otra?
 
->
+>Mejoraría primero la documentación del proyecto, especialmente el README y las evidencias, agregando más detalles sobre la arquitectura, los operadores reactivos utilizados y ejemplos adicionales de uso de la API. 
+>Elegiría esta mejora porque el funcionamiento del sistema ya está completo y probado, mientras que una documentación más detallada facilita la comprensión y el mantenimiento del proyecto.
 
 **8.4** Declara honestamente qué herramientas consultaste durante el examen
 (documentación, apuntes, asistentes de IA) y para qué. **Esta declaración no descuenta
 puntaje**; su omisión o falsedad sí constituye falta de honestidad académica.
 
->
+>Durante el examen consulté la documentación oficial de Spring Boot, Spring WebFlux, Project Reactor, JUnit 5, Mockito y LangChain4j para verificar la sintaxis y el funcionamiento de algunas clases y métodos. 
+>También utilicé ChatGPT como apoyo para resolver dudas puntuales, interpretar errores de compilación, comprender mensajes de excepción y revisar la estructura de algunas pruebas unitarias y la documentación solicitada. 
+>Todas las decisiones finales, la implementación, las pruebas y la verificación del funcionamiento fueron realizadas y comprobadas en mi propio proyecto.
